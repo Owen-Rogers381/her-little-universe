@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструмент для послания</title>
+    <link rel="stylesheet" href="../css/encode.css">
+</head>
+<body>
+
+    <a
+        class="lab-exit"
+        href="../index.html?screen=map"
+        aria-label="Закрыть лабораторию и вернуться к карте воспоминаний"
+        title="Вернуться к карте"
+    >×</a>
+
+    <section class="lab-lock" id="labLock" aria-labelledby="labLockTitle">
+        <h1 id="labLockTitle">Лаборатория закрыта</h1>
+        <p>Чтобы войти, введи флаг, найденный в воспоминании.</p>
+
+        <form id="labUnlockForm" novalidate>
+            <label for="labFlagInput">Найденный флаг</label>
+            <input
+                type="text"
+                id="labFlagInput"
+                autocomplete="off"
+                placeholder="LU{...}"
+                required
+            >
+            <button type="submit">Разблокировать</button>
+            <p id="labLockError" role="alert" aria-live="polite"></p>
+        </form>
+
+        <p
+            class="lab-unlock-success"
+            id="labUnlockSuccess"
+            role="status"
+            aria-live="polite"
+            hidden
+        >Флаг принят. Лаборатория открыта.</p>
+    </section>
+
+    <div id="labInterface" hidden>
+    <h1>Скрытое послание</h1>
+    <p>Инструмент подготовки фотографии с секретным текстом.</p>
+
+    <div>
+
+        <h2>1. Выбери фотографию</h2>
+
+        <input type="file" id="imageInput" accept="image/png">
+
+        <!-- Предпросмотр для создания послания -->
+        <div class="image-preview" id="encodePreview" hidden>
+            <img id="encodePreviewImage" alt="Выбранная фотография">
+            <p>Твоя фотография</p>
+        </div>
+
+
+        <h2>2. Напиши секретное послание</h2>
+
+        <textarea
+            id="secretMessage"
+            placeholder="Текст, который будет скрыт в фотографии..."
+            rows="5"
+        ></textarea>
+
+
+        <h2>3. Создай фотографию с посланием</h2>
+
+        <button id="encodeButton">Спрятать послание</button>
+
+        <p id="status"></p>
+
+        <a id="downloadLink" hidden>
+            Скачать готовую фотографию
+        </a>
+
+
+        <h2>4. Проверь скрытое послание</h2>
+
+        <input type="file" id="decodeInput" accept="image/png">
+
+        <!-- Отдельный предпросмотр для извлечения -->
+        <div class="image-preview" id="decodePreview" hidden>
+            <img id="decodePreviewImage" alt="Выбранная фотография">
+            <p>Твоя фотография</p>
+        </div>
+
+        <button id="decodeButton">Извлечь послание</button>
+
+        <div id="decodedMessage"></div>
+
+    </div>
+
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("imageInput");
+        const encodePreview = document.getElementById("encodePreview");
+        const encodePreviewImage = document.getElementById("encodePreviewImage");
+
+        const decodeInput = document.getElementById("decodeInput");
+        const decodePreview = document.getElementById("decodePreview");
+        const decodePreviewImage = document.getElementById("decodePreviewImage");
+
+        let encodePreviewUrl = null;
+        let decodePreviewUrl = null;
+
+
+        // Предпросмотр фотографии для создания послания
+
+        imageInput.addEventListener("change", () => {
+            const file = imageInput.files[0];
+
+            if (!file) {
+                encodePreview.hidden = true;
+                return;
+            }
+
+            if (encodePreviewUrl) {
+                URL.revokeObjectURL(encodePreviewUrl);
+            }
+
+            encodePreviewUrl = URL.createObjectURL(file);
+
+            encodePreviewImage.src = encodePreviewUrl;
+            encodePreview.hidden = false;
+        });
+
+
+        // Предпросмотр фотографии для извлечения послания
+
+        decodeInput.addEventListener("change", () => {
+            const file = decodeInput.files[0];
+
+            if (!file) {
+                decodePreview.hidden = true;
+                return;
+            }
+
+            if (decodePreviewUrl) {
+                URL.revokeObjectURL(decodePreviewUrl);
+            }
+
+            decodePreviewUrl = URL.createObjectURL(file);
+
+            decodePreviewImage.src = decodePreviewUrl;
+            decodePreview.hidden = false;
+        });
+
+
+        // Извлечение скрытого послания
+
+        const decodeButton = document.getElementById("decodeButton");
+        const decodedMessage = document.getElementById("decodedMessage");
+
+        decodeButton.addEventListener("click", async () => {
+            try {
+                const file = decodeInput.files[0];
+
+                if (!file) {
+                    decodedMessage.textContent = "Сначала выбери PNG-фотографию.";
+                    return;
+                }
+
+                decodePreview.classList.add("scanning");
+
+                decodedMessage.textContent = "Читаем скрытое послание...";
+
+                const [message] = await Promise.all([
+                    Steganography.extractText(file),
+                    new Promise(resolve => setTimeout(resolve, 2200))
+                ]);
+
+                decodedMessage.textContent = "Найденное послание: " + message;
+
+            } catch (error) {
+                decodedMessage.textContent = error.message;
+
+            } finally {
+                decodePreview.classList.remove("scanning");
+            }
+        });
+
+
+        // Создание фотографии со скрытым посланием
+
+        const secretMessage = document.getElementById("secretMessage");
+        const encodeButton = document.getElementById("encodeButton");
+        const status = document.getElementById("status");
+        const downloadLink = document.getElementById("downloadLink");
+
+        encodeButton.addEventListener("click", async () => {
+            try {
+                const file = imageInput.files[0];
+                const message = secretMessage.value.trim();
+
+                if (!file) {
+                    status.textContent = "Сначала выбери фотографию.";
+                    return;
+                }
+
+                if (!message) {
+                    status.textContent = "Сначала напиши послание.";
+                    return;
+                }
+
+                status.textContent = "Создаём фотографию с посланием...";
+
+                const encodedImage = await Steganography.embedText(
+                    file,
+                    message
+                );
+
+                const imageUrl = URL.createObjectURL(encodedImage);
+
+                downloadLink.href = imageUrl;
+                downloadLink.download = "secret_message.png";
+                downloadLink.hidden = false;
+                downloadLink.textContent = "Скачать фотографию с посланием";
+
+                status.textContent = "Послание успешно спрятано!";
+
+            } catch (error) {
+                status.textContent = error.message;
+                downloadLink.hidden = true;
+            }
+        });
+
+    </script>
+
+    <script src="../js/steganography.js"></script>
+
+    <script>
+        (() => {
+            const REQUIRED_FLAG = "LU{hidden_message}";
+            const PROGRESS_KEY = "littleUniverseProgress";
+            const ACCESS_KEY = "littleUniverseLabUnlocked";
+
+            const lockScreen = document.getElementById("labLock");
+            const labInterface = document.getElementById("labInterface");
+            const unlockForm = document.getElementById("labUnlockForm");
+            const flagInput = document.getElementById("labFlagInput");
+            const errorMessage = document.getElementById("labLockError");
+            const successMessage = document.getElementById("labUnlockSuccess");
+            const unlockButton = unlockForm.querySelector("button[type='submit']");
+            let unlockingInProgress = false;
+
+            function showLaboratory() {
+                lockScreen.hidden = true;
+                labInterface.hidden = false;
+                labInterface.classList.remove("is-entering");
+                void labInterface.offsetWidth;
+                labInterface.classList.add("is-entering");
+            }
+
+            try {
+                if (localStorage.getItem(ACCESS_KEY) === "true") {
+                    showLaboratory();
+                    return;
+                }
+            } catch (error) {
+                console.error("Не удалось проверить доступ к лаборатории:", error);
+            }
+
+            flagInput.addEventListener("input", () => {
+                errorMessage.textContent = "";
+            });
+
+            unlockForm.addEventListener("submit", event => {
+                event.preventDefault();
+
+                if (unlockingInProgress) {
+                    return;
+                }
+
+                let flagWasFound = false;
+
+                try {
+                    const savedProgress = localStorage.getItem(PROGRESS_KEY);
+                    const progress = savedProgress
+                        ? JSON.parse(savedProgress)
+                        : null;
+
+                    flagWasFound = Array.isArray(progress?.foundFlags) &&
+                        progress.foundFlags.includes(REQUIRED_FLAG);
+                } catch (error) {
+                    console.error("Не удалось проверить прогресс:", error);
+                }
+
+                if (flagInput.value.trim() !== REQUIRED_FLAG || !flagWasFound) {
+                    errorMessage.textContent =
+                        "Флаг неверный или ещё не найден в воспоминаниях.";
+                    return;
+                }
+
+                try {
+                    localStorage.setItem(ACCESS_KEY, "true");
+                } catch (error) {
+                    errorMessage.textContent =
+                        "Не удалось сохранить доступ. Разреши сайту использовать хранилище и попробуй снова.";
+                    console.error("Не удалось сохранить доступ к лаборатории:", error);
+                    return;
+                }
+
+                unlockingInProgress = true;
+                unlockButton.disabled = true;
+                unlockForm.hidden = true;
+                successMessage.hidden = false;
+
+                window.setTimeout(() => {
+                    lockScreen.classList.add("is-leaving");
+
+                    window.setTimeout(() => {
+                        showLaboratory();
+                    }, 280);
+                }, 900);
+            });
+        })();
+    </script>
+
+</body>
+</html>

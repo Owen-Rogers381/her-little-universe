@@ -1,0 +1,489 @@
+/* Основная палитра */
+:root {
+    --pink: #F4DCE5;
+    --blue: #B9D2E4;
+    --brown: #A77B5E;
+    --smoky-blue: #8295A7;
+    --amber: #D6A64F;
+    --cream: #F7EFE7;
+    --text: #665348;
+    --text-light: #927B70;
+    --white: #FFFCF9;
+}
+
+/* Общая страница */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 50px 20px;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Georgia, serif;
+    line-height: 1.7;
+}
+
+/* Основная область */
+main {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Заголовки */
+h1 {
+    margin-bottom: 12px;
+    color: var(--brown);
+    font-size: clamp(30px, 6vw, 46px);
+    font-weight: normal;
+    text-align: center;
+}
+
+h2 {
+    margin-top: 35px;
+    margin-bottom: 12px;
+    color: var(--smoky-blue);
+    font-size: 21px;
+    font-weight: normal;
+}
+
+/* Описание */
+p {
+    color: var(--text-light);
+}
+
+/* Карточки */
+main > div {
+    margin-top: 35px;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid rgba(167, 123, 94, 0.12);
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(102, 83, 72, 0.06);
+}
+
+/* Поля ввода */
+input[type="file"],
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid rgba(130, 149, 167, 0.3);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+/* Кнопки */
+button {
+    margin-top: 15px;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 12px;
+    background: var(--smoky-blue);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--brown);
+    transform: translateY(-2px);
+}
+
+/* Ссылка на скачивание */
+a {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--brown);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Результат */
+#status,
+#decodedMessage {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--cream);
+    overflow-wrap: anywhere;
+}
+
+/* Мобильная версия */
+@media (max-width: 600px) {
+    body {
+        padding: 25px 14px;
+    }
+
+    main > div {
+        padding: 22px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+}
+/* Единый стиль кнопок */
+button {
+    padding: 13px 25px;
+    border: 1px solid rgba(167, 123, 94, 0.2);
+    border-radius: 30px;
+    background: var(--brown);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: var(--amber);
+    color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(167, 123, 94, 0.15);
+}
+
+/* Кнопка выбора фотографии */
+input[type="file"]::file-selector-button {
+    padding: 10px 20px;
+    margin-right: 14px;
+    border: none;
+    border-radius: 25px;
+    background: var(--blue);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--smoky-blue);
+    color: white;
+}
+/* Предварительный просмотр фотографии */
+.image-preview {
+    position: relative;
+    margin-top: 20px;
+    padding: 14px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--cream);
+
+    max-height: 480px;
+    opacity: 1;
+
+    transition:
+        max-height 0.9s ease,
+        opacity 0.7s ease,
+        margin 0.9s ease,
+        padding 0.9s ease;
+        width: fit-content;
+max-width: 100%;
+margin-left: auto;
+margin-right: auto;
+}
+
+.image-preview[hidden] {
+    display: block !important;
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.image-preview img {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.image-preview p {
+    margin-bottom: 0;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* Эффект сканирования */
+.image-preview.scanning::before {
+    content: "ИЩЕМ СКРЫТОЕ ПОСЛАНИЕ...";
+    position: absolute;
+    z-index: 3;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(102, 83, 72, 0.82);
+    color: white;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+    animation: scanText 1.5s ease-in-out infinite;
+    backdrop-filter: blur(5px);
+}
+
+.image-preview.scanning::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+   left: 14px;
+width: calc(100% - 28px);
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(214, 166, 79, 0.5),
+        #fff4d6,
+        rgba(214, 166, 79, 0.9),
+        transparent
+    );
+    box-shadow:
+        0 0 12px rgba(214, 166, 79, 0.9),
+        0 0 28px rgba(214, 166, 79, 0.6);
+    animation: scanLine 2s ease-in-out infinite;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scanLine {
+    from {
+        top: 0;
+    }
+    to {
+        top: 100%;
+    }
+}
+
+@keyframes scanText {
+    0%, 100% {
+        opacity: 0.65;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+.image-preview:not([hidden]) img {
+    animation:
+        photoReveal 1.2s ease both,
+        photoGlow 2.5s ease 0.3s both;
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes photoGlow {
+    0% {
+        filter: drop-shadow(0 0 0 rgba(214, 166, 79, 0));
+    }
+    35% {
+        filter:
+            drop-shadow(0 0 12px rgba(214, 166, 79, 0.9))
+            drop-shadow(0 0 28px rgba(214, 166, 79, 0.55));
+    }
+    65% {
+        filter:
+            drop-shadow(0 0 16px rgba(214, 166, 79, 0.8))
+            drop-shadow(0 0 35px rgba(214, 166, 79, 0.4));
+    }
+    100% {
+        filter: drop-shadow(0 0 0 rgba(214, 166, 79, 0));
+    }
+}
+
+/* Экран доступа к лаборатории */
+.lab-lock {
+    width: 100%;
+    max-width: 560px;
+    margin: clamp(24px, 8vh, 80px) auto;
+    padding: 32px;
+    border: 1px solid rgba(167, 123, 94, 0.12);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: 0 12px 35px rgba(102, 83, 72, 0.06);
+    text-align: center;
+}
+
+.lab-lock h1 {
+    margin-top: 0;
+}
+
+#labUnlockForm {
+    max-width: 420px;
+    margin: 24px auto 0;
+    text-align: left;
+}
+
+#labUnlockForm label {
+    display: block;
+    color: var(--text);
+}
+
+#labFlagInput {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: 1px solid rgba(130, 149, 167, 0.3);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+#labUnlockForm button {
+    width: 100%;
+}
+
+#labLockError {
+    min-height: 1.5em;
+    margin: 12px 0 0;
+    color: #B87575;
+}
+
+.lab-unlock-success {
+    margin: 20px 0 0;
+    padding: 13px 16px;
+    border: 1px solid rgba(130, 149, 167, 0.25);
+    border-radius: 12px;
+    background: rgba(185, 210, 228, 0.2);
+    color: var(--text);
+    animation: labSuccessReveal 0.55s ease both;
+}
+
+#labLock.is-leaving {
+    animation: labLockLeave 0.28s ease both;
+}
+
+#labInterface.is-entering {
+    animation: labInterfaceReveal 0.65s ease both;
+}
+
+.lab-exit {
+    position: fixed;
+    z-index: 20;
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border: 1px solid rgba(167, 123, 94, 0.2);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--text-light);
+    box-shadow: 0 4px 14px rgba(102, 83, 72, 0.1);
+    font-size: 26px;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.lab-exit:hover {
+    background: var(--pink);
+    color: var(--text);
+    transform: rotate(90deg);
+    box-shadow: 0 6px 18px rgba(102, 83, 72, 0.16);
+}
+
+.lab-exit:focus-visible {
+    outline: 3px solid var(--smoky-blue);
+    outline-offset: 3px;
+}
+
+@keyframes labSuccessReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes labLockLeave {
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes labInterfaceReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .lab-lock {
+        padding: 24px 20px;
+    }
+
+    .lab-exit {
+        top: 14px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lab-unlock-success,
+    #labLock.is-leaving,
+    #labInterface.is-entering {
+        animation-duration: 0.01ms;
+    }
+}
