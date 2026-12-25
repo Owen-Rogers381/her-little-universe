@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#F7EFE7">
+    <meta name="description" content="Маленькая вселенная, созданная специально для тебя.">
+
+    <title>Маленькая вселенная</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="welcome screen" id="welcomeScreen">
+
+        <div class="decor decor-one"></div>
+        <div class="decor decor-two"></div>
+        <div class="decor decor-three"></div>
+
+        <div class="welcome-content">
+
+            <div class="small-label">
+                <span class="label-dot"></span>
+                ЛИЧНЫЙ АРХИВ ВОСПОМИНАНИЙ
+            </div>
+
+            <div class="main-symbol">
+                <span>✿</span>
+            </div>
+
+            <h1>
+                Маленькая<br>
+                <span>вселенная</span>
+            </h1>
+
+            <p class="subtitle">
+                Некоторые истории хочется<br>
+                перечитывать снова и снова.
+            </p>
+
+            <div class="divider">
+                <span></span>
+                <span class="divider-heart">♡</span>
+                <span></span>
+            </div>
+
+            <p class="description">
+                Здесь собраны маленькие моменты,
+                случайные совпадения и воспоминания,
+                которые однажды стали чем-то большим.
+            </p>
+
+            <button class="start-button" id="startButton">
+                Открыть письмо
+                <span>→</span>
+            </button>
+
+            <div class="footer-note">
+                СОЗДАНО С ОСОБЕННЫМ ТЕПЛОМ
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <section class="letter-section" id="letterSection" hidden>
+
+        <div class="letter-card">
+
+            <div class="letter-decoration">✿</div>
+
+            <span class="letter-label">НЕБОЛЬШОЕ ПИСЬМО</span>
+
+            <h2>Привет, Синеглазка.</h2>
+
+            <p>
+                Если ты читаешь это, значит, тебе удалось
+                найти дорогу сюда.
+            </p>
+
+            <p>
+                Я приготовил для тебя кое-что особенное.
+                Это небольшое путешествие по воспоминаниям,
+                случайным деталям и моментам, которые
+                мне очень дороги.
+            </p>
+
+            <p>
+                Здесь спрятано несколько секретов.
+                Некоторые будет легко найти, над другими
+                придётся немного подумать.
+            </p>
+
+            <p>
+                Не торопись. Осматривайся, изучай,
+                ищи подсказки и просто наслаждайся
+                этим маленьким приключением.
+            </p>
+
+            <div class="letter-signature">
+                С теплом,<br>
+                <span>Максим ♡</span>
+            </div>
+
+            <button class="back-button" id="backToWelcome">
+                ← На главную
+            </button>
+
+            <div class="letter-end">
+                КОНЕЦ ПИСЬМА · НАЧАЛО ИСТОРИИ
+            </div>
+
+            <button class="start-button map-button" id="openMapButton">
+                Перейти к воспоминаниям
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- КАРТА ВОСПОМИНАНИЙ -->
+
+    <section class="map-section" id="memoryMap" hidden>
+
+        <div class="map-container">
+
+            <button class="back-button" id="backToLetter">
+                ← Вернуться к письму
+            </button>
+
+            <header class="map-header">
+
+                <span class="map-label">ЛИЧНЫЙ АРХИВ</span>
+
+                <h2>Наша история</h2>
+
+                <p>
+                    Некоторые моменты остаются с нами
+                    гораздо дольше, чем кажется.
+                </p>
+
+            </header>
+
+
+            <!-- ПРОГРЕСС -->
+
+            <div class="progress-card">
+
+                <div class="progress-info">
+                    <span>Исследование воспоминаний</span>
+                    <span id="progressText">1 / 5</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+            </div>
+
+
+            <!-- УЗЛЫ КАРТЫ -->
+
+            <div class="memory-map">
+
+                <div class="map-line"></div>
+
+                <button class="memory-node active"
+                    data-chapter="1">
+
+                    <span class="node-number">01</span>
+
+                    <span class="node-content">
+                        <strong>Первое сообщение</strong>
+                        <small>15 сентября</small>
+                    </span>
+
+                    <span class="node-icon">♡</span>
+
+                </button>
+
+
+                <button class="memory-node locked"
+                    data-chapter="2" disabled>
+
+                    <span class="node-number">02</span>
+
+                    <span class="node-content">
+                        <strong>Начало нашей истории</strong>
+                        <small>1 ноября</small>
+                    </span>
+
+                    <span class="node-icon">⌑</span>
+
+                </button>
+
+
+                <button class="memory-node locked"
+                    data-chapter="3" disabled>
+
+                    <span class="node-number">03</span>
+
+                    <span class="node-content">
+                        <strong>На одной частоте</strong>
+                        <small>Два сигнала. Одна история.</small>
+                    </span>
+
+                    <span class="node-icon">⌑</span>
+
+                </button>
+
+
+                <button class="memory-node locked"
+                    data-chapter="4" disabled>
+
+                    <span class="node-number">04</span>
+
+                    <span class="node-content">
+                        <strong>Один танец</strong>
+                        <small>Выпускной вечер</small>
+                    </span>
+
+                    <span class="node-icon">⌑</span>
+
+                </button>
+
+
+                <button class="memory-node locked"
+                    data-chapter="5" disabled>
+
+                    <span class="node-number">05</span>
+
+                    <span class="node-content">
+                        <strong>За пределами архива</strong>
+                        <small>Финал истории</small>
+                    </span>
+
+                    <span class="node-icon">⌑</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- ДОСТУП К ЛАБОРАТОРИИ -->
+
+            <button
+                class="lab-access-card is-locked"
+                id="labAccessButton"
+                type="button"
+                aria-describedby="labAccessDescription"
+                disabled
+            >
+                <span class="lab-access-icon" aria-hidden="true">⌑</span>
+
+                <span class="lab-access-copy">
+                    <strong>Лаборатория</strong>
+                    <small id="labAccessDescription">
+                        Откроется после прохождения второй главы
+                    </small>
+                </span>
+
+                <span class="lab-access-state" id="labAccessState" aria-hidden="true">
+                    ЗАКРЫТА
+                </span>
+            </button>
+
+
+            <!-- НОВАЯ КНОПКА: ЖУРНАЛ НАХОДОК -->
+
+            <button class="collection-button" id="openCollection">
+                Мои находки
+            </button>
+
+            <!-- КНОПКА: ДОСТУП К АЛЬБОМУ ВОСПОМИНАНИЙ -->
+
+            <button
+                class="lab-access-card album-access-card is-locked"
+                id="albumAccessButton"
+                type="button"
+                aria-describedby="albumAccessDescription"
+                disabled
+            >
+                <span class="lab-access-icon" aria-hidden="true">⌑</span>
+
+                <span class="lab-access-copy">
+                    <strong>Наш альбом</strong>
+                    <small id="albumAccessDescription">
+                        Откроется после прохождения третьей главы
+                    </small>
+                </span>
+
+                <span class="lab-access-state" id="albumAccessState" aria-hidden="true">
+                    ЗАКРЫТ
+                </span>
+            </button>
+
+            <button class="progress-reset-button" id="openProgressReset" type="button">
+                Сбросить весь прогресс
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <div class="memory-modal" id="progressResetModal" hidden>
+        <div class="memory-modal-backdrop" id="progressResetBackdrop"></div>
+
+        <div class="memory-modal-dialog progress-reset-dialog" role="dialog"
+             aria-modal="true" aria-labelledby="progressResetTitle">
+
+            <article class="memory-detail">
+                <p class="memory-label">НАЧАТЬ ЗАНОВО</p>
+                <h2 id="progressResetTitle">Сбросить прогресс?</h2>
+                <p class="progress-reset-message">
+                    Ты действительно хочешь начать историю заново?
+                    <br><br>
+                    Все открытые главы, найденные флаги и доступ к дополнительным разделам будут сброшены.
+                </p>
+                <p class="progress-reset-error" id="progressResetError" role="alert" aria-live="polite"></p>
+                <div class="progress-reset-actions">
+                    <button class="progress-reset-confirm" id="confirmProgressReset" type="button">
+                        Да, сбросить прогресс
+                    </button>
+                    <button class="progress-reset-cancel" id="cancelProgressReset" type="button">
+                        Отмена
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+
+    <div class="memory-modal" id="chapterLockModal" hidden>
+        <div class="memory-modal-backdrop" id="chapterLockBackdrop"></div>
+
+        <div class="memory-modal-dialog chapter-lock-dialog" role="dialog"
+             aria-modal="true" aria-labelledby="chapterLockTitle">
+
+            <button
+                class="memory-modal-close"
+                id="closeChapterLock"
+                aria-label="Закрыть окно"
+            >×</button>
+
+            <article class="memory-detail">
+                <p class="memory-label">ПРОДОЛЖЕНИЕ ИСТОРИИ</p>
+                <h2 id="chapterLockTitle">Глава пока закрыта</h2>
+                <p id="chapterLockMessage" class="chapter-lock-message">
+                    Чтобы продолжить историю, введи флаг, найденный в предыдущей главе
+                </p>
+                <form id="chapterUnlockForm" novalidate>
+                    <label class="chapter-lock-label" for="chapterFlagInput">Флаг из предыдущей главы</label>
+                    <input
+                        type="text"
+                        id="chapterFlagInput"
+                        class="chapter-lock-input"
+                        placeholder="LU{...}"
+                        autocomplete="off"
+                    >
+                    <button class="chapter-lock-submit" type="submit">Открыть главу</button>
+                    <p class="chapter-lock-error" id="chapterLockError" role="alert" aria-live="polite"></p>
+                </form>
+            </article>
+
+        </div>
+    </div>
+
+
+    <!-- ОКНО ВОСПОМИНАНИЙ -->
+
+    <div class="memory-modal" id="memoryModal" hidden>
+
+        <div class="memory-modal-backdrop" id="memoryModalBackdrop"></div>
+
+        <div class="memory-modal-dialog" role="dialog"
+             aria-modal="true" aria-labelledby="memoryModalTitle">
+
+            <button
+                class="memory-modal-close"
+                id="closeMemoryModal"
+                aria-label="Закрыть окно"
+            >×</button>
+
+            <article class="memory-detail" id="memoryDetail">
+            </article>
+
+        </div>
+
+    </div>
+
+
+    <!-- НОВОЕ ОКНО: МОИ НАХОДКИ -->
+
+    <div class="memory-modal" id="collectionModal" hidden>
+
+        <div class="memory-modal-backdrop" id="collectionBackdrop"></div>
+
+        <div class="memory-modal-dialog" role="dialog"
+             aria-modal="true" aria-labelledby="collectionTitle">
+
+            <button
+                class="memory-modal-close"
+                id="closeCollection"
+                aria-label="Закрыть окно"
+            >×</button>
+
+            <article class="memory-detail">
+
+                <p class="memory-label">МАЛЕНЬКИЕ ОТКРЫТИЯ</p>
+
+                <h2 id="collectionTitle">Мои находки</h2>
+
+                <p class="collection-description">
+                    Здесь хранятся секреты,
+                    которые удалось открыть.
+                </p>
+
+                <div id="collectionList"></div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+
+    <!-- НОВОЕ ОКНО: АЛЬБОМ ВОСПОМИНАНИЙ -->
+
+    <div class="memory-modal" id="albumModal" hidden>
+        <div class="memory-modal-backdrop" id="albumBackdrop"></div>
+
+        <div class="memory-modal-dialog" role="dialog"
+             aria-modal="true" aria-labelledby="albumModalTitle">
+
+            <button
+                class="memory-modal-close"
+                id="closeAlbumModal"
+                aria-label="Закрыть альбом"
+            >×</button>
+
+            <article class="memory-detail">
+                <section class="album-lock" id="albumLock">
+                    <p class="memory-label">ДОСТУП К АЛЬБОМУ</p>
+                    <h2 id="albumModalTitle">Наш альбом</h2>
+                    <p class="album-modal-description">
+                        Введи флаг, найденный в третьей главе.
+                    </p>
+
+                    <form id="albumUnlockForm" novalidate>
+                        <label class="album-unlock-label" for="albumFlagInput">
+                            Флаг из третьей главы
+                        </label>
+                        <input
+                            type="text"
+                            id="albumFlagInput"
+                            class="album-unlock-input"
+                            placeholder="LU{...}"
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="album-unlock-button">
+                            Открыть альбом
+                        </button>
+                        <p id="albumUnlockError" class="album-unlock-error" role="alert"></p>
+                    </form>
+                </section>
+
+                <section id="albumInterface" hidden>
+                    <p class="memory-label">АРХИВ · RAVE</p>
+                    <h2 id="albumTitle">Наш альбом</h2>
+                    <p class="album-modal-description">
+                        Два экрана. Один вечер. Несколько кадров, которые остаются в памяти даже без фотографий.
+                    </p>
+                    <div class="album-placeholder" aria-label="Архивный альбом">
+                        <span>01</span>
+                        <span>02</span>
+                        <span>03</span>
+                    </div>
+                </section>
+            </article>
+
+        </div>
+    </div>
+
+
+    <div
+        class="lab-unlock-toast"
+        id="labUnlockToast"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        hidden
+    >
+        <span class="lab-unlock-toast-icon" aria-hidden="true">✧</span>
+        <p>Ты нашла то, что скрывалось между строк. Теперь тебе доступна лаборатория</p>
+        <button
+            type="button"
+            id="closeLabUnlockToast"
+            aria-label="Закрыть уведомление"
+        >×</button>
+    </div>
+
+    <template id="chapterTwoEnvelopeTemplate">
+        <div class="chapter-two-envelope">
+            <button
+                class="chapter-two-envelope-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-label="Открыть письмо"
+            >
+                <span class="envelope-scene" aria-hidden="true">
+                    <span class="envelope-back"></span>
+                    <span class="envelope-paper-preview">♡</span>
+                    <span class="envelope-front"></span>
+                    <span class="envelope-flap"></span>
+                    <span class="envelope-seal">♡</span>
+                </span>
+                <span class="envelope-instruction">Нажми на меня</span>
+            </button>
+            <div class="chapter-two-letter-slot"></div>
+        </div>
+    </template>
+
+    <template id="chapterTwoLetterTemplate">
+        <article class="chapter-two-letter" aria-label="Личное письмо" aria-hidden="true" tabindex="-1">
+            <p>Знаешь, мне нравятся в тебе не только какие-то большие и очевидные вещи. Я замечаю и маленькие: как ты можешь искренне обрадоваться найденной булочке с маком, как бережно относишься к вещам, которые напоминают тебе о людях и моментах, как ценишь свою Мяту и трепетно относишься к каждому животному.</p>
+
+            <p>Мне хочется, чтобы ты и к себе относилась с такой же бережностью. Не требовала от себя постоянно быть сильной, не прятала каждую эмоцию и не стеснялась того, что тебе бывает грустно, страшно или просто кого-то не хватает.</p>
+
+            <p>Со мной тебе не нужно изображать кого-то другого. Не нужно подбирать правильную реакцию или доказывать, что ты справляешься со всем сама. Можно просто быть собой.</p>
+
+            <p>Я люблю тебя. Не за то, насколько хорошо ты умеешь держаться, и не за то, насколько необыкновенной стараешься казаться. Просто за то, что ты — это ты.</p>
+        </article>
+    </template>
+
+    <script src="js/steganography.js"></script>
+    <script src="js/sfx.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
